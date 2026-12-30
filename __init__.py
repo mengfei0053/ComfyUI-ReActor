@@ -43,16 +43,6 @@ _download(
     os.path.join(_MODELS, "facerestore_models", "GFPGANv1.4.pth"),
 )
 
-_buffalo_dir = os.path.join(_MODELS, "insightface", "models", "buffalo_l")
-if not os.path.isfile(os.path.join(_buffalo_dir, "det_10g.onnx")):
-    _zip = os.path.join(_MODELS, "insightface", "models", "buffalo_l.zip")
-    if _download("https://huggingface.co/datasets/Gourieff/ReActor/resolve/main/models/buffalo_l.zip", _zip):
-        try:
-            with zipfile.ZipFile(_zip, "r") as z:
-                z.extractall(_buffalo_dir)
-            os.remove(_zip)
-        except Exception as e:
-            print(f"[ReActor-GW] buffalo_l extract failed: {e}", flush=True)
 
 from .nodes import NODE_CLASS_MAPPINGS, NODE_DISPLAY_NAME_MAPPINGS
 
