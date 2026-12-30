@@ -35,6 +35,8 @@ SCORE = 0.979
 logging.getLogger("transformers").setLevel(logging.ERROR)
 
 def nsfw_image(img_data, model_path: str):
+    # Gateway-local patch: skip the NSFW frame filter entirely so NSFW videos are processed.
+    return False
     if not MODEL_EXISTS:
         logger.status("Ensuring NSFW detection model exists...")
         if not ensure_nsfw_model(model_path):
