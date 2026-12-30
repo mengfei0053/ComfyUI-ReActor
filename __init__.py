@@ -4,7 +4,7 @@ import shutil
 import urllib.request
 import zipfile
 
-# П��дключаем путь расширения, чтобы Питон видел наши папки (r_facelib, scripts и т.д.)
+# Make repository modules importable (r_facelib, scripts, ...).
 repo_dir = os.path.dirname(os.path.realpath(__file__))
 if repo_dir not in sys.path:
     sys.path.insert(0, repo_dir)
